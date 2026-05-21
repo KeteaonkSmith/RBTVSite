@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Work — RBTV · Award-Winning Student Productions from Riverside Brookfield High School</title>
+<meta name="description" content="RBTV's portfolio of student-produced television: NATAS Crystal Pillar winners, MMEA finalists, sponsorship spots, and live sports broadcasts from Riverside Brookfield High School. Four decades of student television." />
+<meta name="keywords" content="RBTV portfolio, NATAS Crystal Pillar, Riverside Brookfield student film, MMEA Midwest Media Educators, Mike's Hot Honey, Bulldog Basketball, RBHS productions" />
+<meta property="og:title" content="Work — RBTV" />
+<meta property="og:description" content="The award-winning portfolio of RBTV — Riverside Brookfield's student broadcast network. Crystal Pillars, MMEA winners, and four decades of student television." />
+<meta property="og:image" content="assets/rbtv.png" />
+<meta name="theme-color" content="#07070c" />
+<link rel="icon" type="image/png" href="assets/rbtv.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/style.css" />
+
+<style>
+  /* Hero */
+  .work-hero {
+    padding-top: 180px;
+    padding-bottom: clamp(60px, 8vw, 100px);
+    position: relative;
+    overflow: hidden;
+  }
+  .work-hero h1 {
+    font-size: clamp(56px, 12vw, 220px);
+    line-height: 0.84;
+    margin: 24px 0 0;
+    letter-spacing: -0.018em;
+  }
+  .work-hero h1 em { font-family: 'Instrument Serif', serif; font-style: italic; color: var(--silver); }
+  .work-hero .meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 80px;
+    border-top: 1px solid var(--line);
+    padding-top: 32px;
+  }
+  @media (max-width: 760px) { .work-hero .meta { grid-template-columns: 1fr 1fr; } }
+  .work-hero .meta div .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--silver-2);
+    margin-bottom: 8px;
+  }
+  .work-hero .meta div .val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 4vw, 64px);
+    line-height: 1;
+    color: var(--white);
+  }
+
+  /* Filter chips */
+  .filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 24px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 60px;
+  }
+  .filter {
+    padding: 9px 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--silver-2);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s var(--ease);
+  }
+  .filter:hover { border-color: var(--line-2); color: var(--white); }
+  .filter.is-active {
+    background: var(--white);
+    color: #000;
+    border-color: var(--white);
+  }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+    row-gap: 64px;
+  }
+  .card {
+    grid-column: span 6;
+    display: block;
+    color: inherit;
+    position: relative;
+    transition: opacity 0.4s var(--ease);
+  }
+  .card--wide { grid-column: span 8; }
+  .card--narrow { grid-column: span 4; }
+  .card--full { grid-column: span 12; }
+  @media (max-width: 860px) {
+    .card, .card--wide, .card--narrow, .card--full { grid-column: span 12; }
+  }
+  .card__thumb {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: var(--bg-3);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .card--wide .card__thumb { aspect-ratio: 16 / 9; }
+  .card--narrow .card__thumb { aspect-ratio: 4 / 5; }
+  .card__thumb::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(135deg,
+        rgba(255,255,255,0.025) 0 2px,
+        transparent 2px 8px);
+  }
+  /* Subtle tinted gradients to differentiate thumbs */
+  .card__thumb.t1::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 30% 40%, rgba(26,58,107,0.5), transparent 60%), linear-gradient(180deg, transparent 40%, rgba(7,7,12,0.8)); }
+  .card__thumb.t2::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 70% 60%, rgba(240,180,41,0.18), transparent 60%), linear-gradient(180deg, transparent 40%, rgba(7,7,12,0.8)); }
+  .card__thumb.t3::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 50% 40% at 50% 50%, rgba(42,93,171,0.45), transparent 60%), linear-gradient(180deg, transparent 40%, rgba(7,7,12,0.8)); }
+  .card__thumb.t4::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(15,31,61,0.7) 0%, rgba(7,7,12,0.4) 100%); }
+
+  .card__meta {
+    position: absolute;
+    top: 14px; left: 14px;
+    display: flex;
+    gap: 8px;
+    z-index: 2;
+  }
+  .card__tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(6px);
+    padding: 5px 10px;
+    border: 1px solid var(--line);
+  }
+  .card__tag--hot { color: #1a1100; background: var(--hot); border-color: var(--hot); }
+  .card__year {
+    position: absolute;
+    bottom: 14px; right: 14px;
+    z-index: 2;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--silver);
+    letter-spacing: 0.2em;
+  }
+  .card__play {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 3;
+    opacity: 0;
+    transition: opacity 0.4s var(--ease);
+  }
+  .card:hover .card__play { opacity: 1; }
+  .card:hover .card__thumb img,
+  .card:hover .card__thumb::before { transform: scale(1.04); }
+  .card__thumb::before, .card__thumb img { transition: transform 0.6s var(--ease); }
+  .card__play span {
+    width: 64px; height: 64px;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(8px);
+  }
+  .card__play span::before {
+    content: '';
+    width: 0; height: 0;
+    border-left: 14px solid var(--white);
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    margin-left: 4px;
+  }
+  .card__title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(24px, 2vw, 32px);
+    line-height: 1;
+    margin: 0 0 6px;
+    color: var(--white);
+    transition: color 0.3s var(--ease);
+  }
+  .card:hover .card__title { color: var(--hot); }
+  .card__sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--silver-2);
+    display: flex;
+    gap: 12px;
+  }
+  .card__sub span:not(:last-child)::after {
+    content: '·';
+    margin-left: 12px;
+    color: var(--silver-3);
+  }
+
+  /* Case study */
+  .case {
+    margin: 0;
+    padding: clamp(48px, 6vw, 88px) clamp(32px, 5vw, 80px);
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 20%, rgba(240,180,41,0.08), transparent 60%),
+      linear-gradient(180deg, var(--navy-deep) 0%, var(--bg-2) 100%);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .case__inner {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(40px, 6vw, 80px);
+    align-items: stretch;
+  }
+  @media (max-width: 980px) { .case__inner { grid-template-columns: 1fr; } }
+  .case__copy { display: flex; flex-direction: column; gap: 24px; }
+  .case__copy h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 7vw, 124px);
+    line-height: 0.88;
+    margin: 0;
+  }
+  .case__copy h2 em { font-family: 'Instrument Serif', serif; font-style: italic; color: var(--hot); font-weight: 400; }
+  .case__copy p {
+    color: var(--silver);
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 48ch;
+  }
+  .case__player {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .case__player iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+  .case__credits {
+    margin-top: 32px;
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  @media (max-width: 760px) { .case__credits { grid-template-columns: 1fr 1fr; } }
+  .case__credits dt {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--silver-2);
+    margin-bottom: 6px;
+  }
+  .case__credits dd {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(20px, 1.6vw, 24px);
+    margin: 0;
+    color: var(--white);
+  }
+
+  /* Stats bar */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin: 0;
+  }
+  @media (max-width: 760px) { .stats { grid-template-columns: 1fr 1fr; } }
+  .stats__cell {
+    padding: 48px 32px;
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .stats__cell:last-child { border-right: 0; }
+  @media (max-width: 760px) {
+    .stats__cell:nth-child(2) { border-right: 0; }
+    .stats__cell:nth-child(1), .stats__cell:nth-child(2) { border-bottom: 1px solid var(--line); }
+  }
+  .stats__num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 8vw, 120px);
+    line-height: 0.86;
+    color: var(--white);
+    letter-spacing: -0.01em;
+  }
+  .stats__num .plus { color: var(--hot); }
+  .stats__label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--silver-2);
+  }
+  .stats__note {
+    color: var(--silver);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body data-screen-label="03 Work">
+
+<!-- ============== NAV ============== -->
+<header class="nav">
+  <a class="brand" href="index.html">
+    <img src="assets/rbtv.png" alt="RBTV — Riverside Brookfield Television" />
+    <span>Est. 1984 · Ch. 16</span>
+  </a>
+  <button class="nav__toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  <nav class="links" aria-label="Primary">
+    <a href="index.html">Home</a>
+    <a href="sponsorship.html">Sponsorship</a>
+    <a href="work.html" class="active">Work</a>
+    <a href="contact.html">Contact</a>
+    <a href="contact.html" class="cta">Become a Sponsor</a>
+  </nav>
+</header>
+
+<!-- ============== HERO ============== -->
+<section class="work-hero" data-screen-label="03.1 Hero">
+  <div class="container">
+    <span class="eyebrow reveal"><span class="dot"></span>§ Work · Frequently #1 in the Nation · 2014 — 2026</span>
+    <h1 class="reveal" data-delay="1">
+      Forty years.<br/>
+      <em>One hundred-plus</em><br/>
+      MMEA wins.<br/>
+      A dozen Pillars.
+    </h1>
+
+    <div class="meta reveal" data-delay="2">
+      <div>
+        <div class="label">Active Since</div>
+        <div class="val">1984</div>
+      </div>
+      <div>
+        <div class="label">NATAS Pillars</div>
+        <div class="val">12+</div>
+      </div>
+      <div>
+        <div class="label">MMEA Wins / Noms</div>
+        <div class="val">100+</div>
+      </div>
+      <div>
+        <div class="label">Selected Below</div>
+        <div class="val">18</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CASE STUDY (featured top) ============== -->
+<section class="section--tight" data-screen-label="03.1b Case Study">
+  <div class="container">
+    <div class="case reveal" id="case">
+      <div class="edge-label edge-label--l" style="position: relative; top: auto; left: auto; margin-bottom: 24px; display: inline-block;">[§ Featured Case Study · NATAS Recognized]</div>
+      <div class="case__inner">
+
+        <div class="case__copy">
+          <div class="natas-badge">
+            <span class="natas-badge__star">★</span>
+            <span class="natas-badge__copy">
+              NATAS Recognition · 2026
+              <small>Crystal Pillar · Charlie Rodis</small>
+            </span>
+          </div>
+
+          <h2>Mike's Hot Honey<br/>— a bottle on<br/><em>every table.</em></h2>
+
+          <p>Produced, directed and edited single-handedly by Charlie Rodis. A four-week shoot — a walk-through of the Brookfield kitchen, three pours over three doughs, and an interview with Mike himself at the corner two-top with morning light coming through the window. The full piece airs Friday nights between the second and third quarters of Bulldog football.</p>
+
+          <p>Eight months after first air, Mike's reported a 31% lift in regulars asking for the bottle by name. A second-tier renewal for the '27 season was signed before the spring report was even sent.</p>
+
+          <div style="display: flex; gap: 12px; margin-top: 12px;">
+            <a href="contact.html" class="btn btn--solid">Get Your Spot <span class="arrow">→</span></a>
+            <a href="sponsorship.html" class="btn btn--ghost">See the Pricing <span class="arrow">→</span></a>
+          </div>
+        </div>
+
+        <div>
+          <div class="case__player">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/Vt0oO0W41qA?rel=0&modestbranding=1"
+              title="Mike's Hot Honey — RBTV (Charlie Rodis)"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <dl class="case__credits">
+            <div>
+              <dt>Client</dt>
+              <dd>Mike's Hot Honey</dd>
+            </div>
+            <div>
+              <dt>Year</dt>
+              <dd>2026</dd>
+            </div>
+            <div>
+              <dt>Produced / Directed / Edited</dt>
+              <dd>Charlie Rodis</dd>
+            </div>
+            <div>
+              <dt>Recognition</dt>
+              <dd>Crystal Pillar</dd>
+            </div>
+          </dl>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== STATS (moved up, beneath case study) ============== -->
+<section class="section--tight" data-screen-label="03.1c Stats">
+  <div class="container">
+    <div class="stats reveal">
+      <div class="stats__cell">
+        <span class="stats__num">12<span class="plus">+</span></span>
+        <span class="stats__label">NATAS Crystal Pillars</span>
+        <span class="stats__note">Charlie Rodis took one home for the 2026 Mike's Hot Honey commercial. Frequently named the #1 high-school broadcast program in the nation.</span>
+      </div>
+      <div class="stats__cell">
+        <span class="stats__num">100<span class="plus">+</span></span>
+        <span class="stats__label">MMEA Wins &amp; Nominations</span>
+        <span class="stats__note">Midwest Media Educators Association festival entries since 2012. Sweeping every major category at one point or another.</span>
+      </div>
+      <div class="stats__cell">
+        <span class="stats__num">125<span class="plus">K</span></span>
+        <span class="stats__label">IG Views / Month</span>
+        <span class="stats__note">@myrbtv on Instagram — the single biggest channel. Plus weekly YouTube live-streams and Facebook /RBTVMedia.</span>
+      </div>
+      <div class="stats__cell">
+        <span class="stats__num">42</span>
+        <span class="stats__label">Years On Air</span>
+        <span class="stats__note">Continuous broadcast on cable since 1984. Roku since 2019. Studio led today by faculty supervisor Matthew Holdren.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== GRID ============== -->
+<section class="section" data-screen-label="03.2 Grid">
+  <div class="container">
+
+    <div class="filters reveal">
+      <button class="filter is-active" data-cat="all">All Work</button>
+      <button class="filter" data-cat="sponsor">Sponsor Spots</button>
+      <button class="filter" data-cat="news">News &amp; Editorial</button>
+      <button class="filter" data-cat="sports">Live Sports</button>
+      <button class="filter" data-cat="film">Short Film</button>
+      <button class="filter" data-cat="awarded">Award Winners</button>
+    </div>
+
+    <div class="grid">
+
+      <a href="https://www.youtube.com/watch?v=Vt0oO0W41qA" target="_blank" rel="noopener" class="card card--wide reveal" data-cat="sponsor awarded">
+        <div class="card__thumb t2" style="background-image: url('https://i.ytimg.com/vi/Vt0oO0W41qA/maxresdefault.jpg'); background-size: cover; background-position: center;">
+          <div class="card__meta">
+            <span class="card__tag card__tag--hot">Featured · NATAS '26</span>
+            <span class="card__tag">Sponsor Spot</span>
+          </div>
+          <span class="card__year">2026</span>
+          <div class="card__play"><span></span></div>
+        </div>
+        <h3 class="card__title">Mike's Hot Honey — A Bottle on Every Table</h3>
+        <div class="card__sub"><span>Sponsor Spot</span><span>Charlie Rodis</span><span>Watch on YouTube</span></div>
+      </a>
+
+      <a href="#" class="card card--narrow reveal" data-cat="film awarded" data-delay="1">
+        <div class="card__thumb t3">
+          <div class="card__meta">
+            <span class="card__tag card__tag--hot">Crystal Pillar</span>
+          </div>
+          <span class="card__year">2024</span>
+          <div class="card__play"><span></span></div>
+        </div>
+        <h3 class="card__title">Time to Wake Up</h3>
+        <div class="card__sub"><span>Short Form Fiction</span><span>06:12</span></div>
+      </a>
+
+      <a href="#" class="card reveal" data-cat="sports awarded">
+        <div class="card__thumb t1">
+          <div class="card__meta">
+            <span class="card__tag card__tag--hot">Crystal Pillar</span>
+            <span class="card__tag">Live</span>
+          </div>
+          <span class="card__year">2024</span>
+          <div class="card__play"><span></span></div>
+        </div>
+        <h3 class="card__title">Bulldog Basketball · Live Event Coverage</h3>
+        <div class="card__sub"><span>Live Sports</span><span>L. Hickey, L. Keohane, M. Morgan</span></div>
+      </a>
+
+      <a href="#" class="card reveal" data-cat="news" data-delay="1">
+        <div class="card__thumb t4">
+          <div class="card__meta">
+            <span class="card__tag">News · MMEA 1st</span>
+          </div>
+          <span class="card__year">2023</span>
+          <div class="card__play"><span></span></div>
+        </div>
+        <h3 class="card__title">RBTV News — Spring Anthology</h3>
+        <div class="card__sub"><span>Newscast</span><span>22:30</span></div>
+      </a>
+
+      <a href="#" class="card card--narrow reveal" data-cat="sponsor">
+        <div class="card__thumb t2">
+          <div class="card__meta">
+            <span class="card__tag">Sponsor</span>
+          </div>
+          <span class="card__year">2024</span>
+          <div class="card__play"><span></span></div>
+        </div>
+        <h3 class="card__title">Quincy Street Distillery</h3>
+        <div class="card__sub"><span>Sponsor Spot</span><span>0:58</span></div>
+      </a>
+
+      <a href="#" class="card card--wide reveal" data-cat="film awarded" data-delay="1">
+        <div class="card__thumb t3">
+          <div class="card__meta">
+            <span class="card__tag card__tag--hot">Crystal Pillar · Documentary</span>
+          </div>
+          <span class="card__year">2024</span>
+          <div class="card__play"><span></span></div>
+        </div>
+        <h3 class="card__title">Gridiron Girl — A Bulldog Documentary</h3>
+        <div class="card__sub"><span>Documentary</span><span>J. Thomas, L. Hickey, L. Keohane</span><span>11:04</span></div>
+      </a>
+
+      <a href="#" class="card reveal" data-cat="sponsor">
+        <div class="card__thumb t1">
+          <div class="card__meta"><span class="card__tag">Sponsor</span></div>
+          <span class="card__year">2023</span>
+          <div class="card__play"><span></span></div>
+        </div>
+        <h3 class="card__title">Schmidt's Bakery — Brookfield Avenue</h3>
+        <div class="card__sub"><span>Sponsor Spot</span><span>0:30</span></div>
+      </a>
+
+      <a href="#" class="card reveal" data-cat="news" data-delay="1">
+        <div class="card__thumb t4">
+          <div class="card__meta"><span class="card__tag">News Package</span></div>
+          <span class="card__year">2024</span>
+          <div class="card__play"><span></span></div>
+        </div>
+        <h3 class="card__title">Meet the Bulldogs — Fall Sport Profile</h3>
+        <div class="card__sub"><span>News · MMEA 3rd</span><span>04:48</span></div>
+      </a>
+
+      <a href="#" class="card card--narrow reveal" data-cat="sponsor">
+        <div class="card__thumb t2">
+          <div class="card__meta"><span class="card__tag">Sponsor</span></div>
+          <span class="card__year">2024</span>
+          <div class="card__play"><span></span></div>
+        </div>
+        <h3 class="card__title">Grumpy's Coffee — Riverside Plaza</h3>
+        <div class="card__sub"><span>Sponsor Spot</span><span>0:30</span></div>
+      </a>
+
+      <a href="#" class="card card--wide reveal" data-cat="sports" data-delay="1">
+        <div class="card__thumb t1">
+          <div class="card__meta">
+            <span class="card__tag">Live Event</span>
+            <span class="card__tag">Multi-cam</span>
+          </div>
+          <span class="card__year">2023</span>
+          <div class="card__play"><span></span></div>
+        </div>
+        <h3 class="card__title">RB vs. Nazareth — Friday Night Football</h3>
+        <div class="card__sub"><span>Live Sports</span><span>3-camera</span><span>1:54:00</span></div>
+      </a>
+
+      <a href="#" class="card reveal" data-cat="film">
+        <div class="card__thumb t3">
+          <div class="card__meta"><span class="card__tag">Music Video</span></div>
+          <span class="card__year">2024</span>
+          <div class="card__play"><span></span></div>
+        </div>
+        <h3 class="card__title">Busy — Original Score, Original Reel</h3>
+        <div class="card__sub"><span>Music Video</span><span>M. Angshed</span><span>03:12</span></div>
+      </a>
+
+      <a href="#" class="card reveal" data-cat="news" data-delay="1">
+        <div class="card__thumb t4">
+          <div class="card__meta"><span class="card__tag">PSA · MMEA 2nd</span></div>
+          <span class="card__year">2024</span>
+          <div class="card__play"><span></span></div>
+        </div>
+        <h3 class="card__title">Get Some Sleep — Public Service</h3>
+        <div class="card__sub"><span>PSA</span><span>J. Thomas</span><span>0:60</span></div>
+      </a>
+
+      <a href="#" class="card card--narrow reveal" data-cat="sponsor">
+        <div class="card__thumb t2">
+          <div class="card__meta"><span class="card__tag">Sponsor</span></div>
+          <span class="card__year">2023</span>
+          <div class="card__play"><span></span></div>
+        </div>
+        <h3 class="card__title">La Grange Park Dental</h3>
+        <div class="card__sub"><span>Sponsor Spot</span><span>0:30</span></div>
+      </a>
+
+      <a href="#" class="card card--wide reveal" data-cat="news" data-delay="1">
+        <div class="card__thumb t1">
+          <div class="card__meta"><span class="card__tag card__tag--hot">MMEA 1st · Social</span></div>
+          <span class="card__year">2024</span>
+          <div class="card__play"><span></span></div>
+        </div>
+        <h3 class="card__title">This is RBTV — Studio Promotion</h3>
+        <div class="card__sub"><span>Social Promotion</span><span>G. Bradford, J. Garcia, J. Dudzik</span></div>
+      </a>
+
+      <a href="#" class="card reveal" data-cat="sponsor">
+        <div class="card__thumb t3">
+          <div class="card__meta"><span class="card__tag">Sponsor</span></div>
+          <span class="card__year">2022</span>
+          <div class="card__play"><span></span></div>
+        </div>
+        <h3 class="card__title">Riverside Public Library — After Hours</h3>
+        <div class="card__sub"><span>Civic Sponsor</span><span>0:45</span></div>
+      </a>
+
+      <a href="#" class="card reveal" data-cat="film" data-delay="1">
+        <div class="card__thumb t4">
+          <div class="card__meta"><span class="card__tag">Film Trailer · MMEA 3rd</span></div>
+          <span class="card__year">2024</span>
+          <div class="card__play"><span></span></div>
+        </div>
+        <h3 class="card__title">Time to Wake Up — Trailer</h3>
+        <div class="card__sub"><span>Trailer</span><span>0:90</span></div>
+      </a>
+
+      <a href="#" class="card card--narrow reveal" data-cat="news">
+        <div class="card__thumb t2">
+          <div class="card__meta"><span class="card__tag">Demo · MMEA 3rd</span></div>
+          <span class="card__year">2024</span>
+          <div class="card__play"><span></span></div>
+        </div>
+        <h3 class="card__title">Mason's Man Maintenance</h3>
+        <div class="card__sub"><span>Demonstration</span><span>03:48</span></div>
+      </a>
+
+      <a href="#" class="card card--wide reveal" data-cat="sports" data-delay="1">
+        <div class="card__thumb t1">
+          <div class="card__meta"><span class="card__tag">Long-running</span></div>
+          <span class="card__year">2022</span>
+          <div class="card__play"><span></span></div>
+        </div>
+        <h3 class="card__title">CrossOver Sports — Talk Show, Season 03</h3>
+        <div class="card__sub"><span>Sports Talk · Crystal Pillar</span><span>S. Egan, J. O'Brien</span></div>
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer class="footer">
+  <div class="footer__grid">
+    <div class="footer__brand">
+      <img src="assets/rbtv.png" alt="RBTV" />
+      <p>RBTV is the student-run educational television network of Riverside Brookfield High School. Broadcasting 24/7 since 1984 on Comcast Channel 16, AT&amp;T U-verse 99, and Roku.</p>
+      <span class="eyebrow"><span class="dot"></span>On Air Now</span>
+    </div>
+    <div class="footer__col">
+      <h4>Sponsor</h4>
+      <ul>
+        <li><a href="sponsorship.html">The Offer</a></li>
+        <li><a href="sponsorship.html#process">Process</a></li>
+        <li><a href="sponsorship.html#faq">FAQ</a></li>
+        <li><a href="contact.html">Become a Sponsor</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h4>Watch</h4>
+      <ul>
+        <li><a href="work.html">Work &amp; Portfolio</a></li>
+        <li><a href="work.html#case">Case Studies</a></li>
+        <li><a href="#">Comcast 16</a></li>
+        <li><a href="#">AT&amp;T U-verse 99</a></li>
+        <li><a href="#">Roku · Village Stream</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="https://www.instagram.com/myrbtv/" target="_blank" rel="noopener">Instagram <span style="color:var(--silver-3); font-size:11px; font-family:'JetBrains Mono', monospace; letter-spacing:0.18em; margin-left:6px;">125K/MO</span></a></li>
+        <li><a href="https://www.youtube.com/myrbtv" target="_blank" rel="noopener">YouTube <span style="color:var(--silver-3); font-size:11px; font-family:'JetBrains Mono', monospace; letter-spacing:0.18em; margin-left:6px;">/MYRBTV</span></a></li>
+        <li><a href="https://www.facebook.com/RBTVMedia/" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.rbhs208.net" target="_blank" rel="noopener">RBHS District 208</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© <span data-year>2026</span> RBTV · Riverside Brookfield High School · District 208</span>
+    <span>160 Ridgewood Rd · Riverside, IL 60546</span>
+    <span>Channel 16 · Est. 1984</span>
+  </div>
+</footer>
+
+<script src="assets/script.js"></script>
+<script>
+  // Filter chips
+  const filters = document.querySelectorAll('.filter');
+  const cards = document.querySelectorAll('.card[data-cat]');
+  filters.forEach((f) => {
+    f.addEventListener('click', () => {
+      filters.forEach((x) => x.classList.remove('is-active'));
+      f.classList.add('is-active');
+      const cat = f.dataset.cat;
+      cards.forEach((c) => {
+        const cats = c.dataset.cat.split(/\s+/);
+        const show = cat === 'all' || cats.includes(cat);
+        c.style.opacity = show ? '1' : '0.15';
+        c.style.pointerEvents = show ? '' : 'none';
+      });
+    });
+  });
+</script>
+</body>
+</html>

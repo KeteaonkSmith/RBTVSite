@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RBTV — Sponsor Riverside Brookfield High School's Student Broadcast Network</title>
+<meta name="description" content="RBTV is the student-run television network at Riverside Brookfield High School. Broadcasting on Comcast 16, AT&T U-verse 99 and Roku since 1984. Reach Riverside, Brookfield, La Grange Park, North Riverside and Broadview through award-winning student-produced sponsorships." />
+<meta name="keywords" content="RBTV, Riverside Brookfield High School, RBHS, RBHS sponsorship, student television, Comcast channel 16, AT&T U-verse 99, Riverside Illinois, Brookfield Illinois, District 208, NATAS, Crystal Pillar, high school broadcast network" />
+<meta property="og:title" content="RBTV — Your Business. Our Camera. Their Attention." />
+<meta property="og:description" content="The student-run broadcast network of Riverside Brookfield High School. Become a Core Sponsor and reach 13 communities across the western suburbs of Chicago." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://www.rbtv.tv/" />
+<meta property="og:image" content="assets/rbtv.png" />
+<meta name="theme-color" content="#07070c" />
+<link rel="icon" type="image/png" href="assets/rbtv.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="assets/style.css" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "RBTV — Riverside Brookfield Television",
+  "alternateName": "RBTV",
+  "url": "https://www.rbtv.tv",
+  "logo": "https://www.rbtv.tv/assets/rbtv.png",
+  "description": "RBTV is the student-run educational television network of Riverside Brookfield High School (District 208), broadcasting 24/7 on Comcast Channel 16, AT&T U-verse 99 and the Roku Platform since 1984.",
+  "parentOrganization": {
+    "@type": "HighSchool",
+    "name": "Riverside Brookfield High School",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "160 Ridgewood Rd",
+      "addressLocality": "Riverside",
+      "addressRegion": "IL",
+      "postalCode": "60546",
+      "addressCountry": "US"
+    }
+  },
+  "areaServed": ["Riverside, IL", "Brookfield, IL", "North Riverside, IL", "La Grange Park, IL", "Broadview, IL"]
+}
+</script>
+
+<style>
+  /* ---- Homepage-specific ---- */
+
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    padding-top: 140px;
+    padding-bottom: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image: url("assets/team.png");
+    background-size: cover;
+    background-position: center 62%;
+    background-repeat: no-repeat;
+    filter: grayscale(0.35) contrast(1.05) brightness(0.72) saturate(0.85);
+    animation: drift 24s ease-in-out infinite alternate;
+  }
+  /* Cinematic color grade + readability overlay */
+  .hero__bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      /* corner vignette */
+      radial-gradient(ellipse 110% 90% at 50% 50%, transparent 30%, rgba(7,7,12,0.85) 90%),
+      /* bottom fade into page */
+      linear-gradient(180deg, rgba(7,7,12,0.55) 0%, rgba(7,7,12,0.35) 35%, rgba(7,7,12,0.85) 80%, var(--bg) 100%),
+      /* navy tint + readability for headline area */
+      linear-gradient(180deg, rgba(15,31,61,0.55) 0%, rgba(7,7,12,0.45) 100%),
+      /* broadcast scanlines */
+      repeating-linear-gradient(180deg,
+        rgba(255,255,255,0.025) 0 1px,
+        transparent 1px 6px);
+    pointer-events: none;
+  }
+  .hero__bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: radial-gradient(ellipse 60% 40% at 30% 30%, rgba(26,58,107,0.35), transparent 60%);
+    pointer-events: none;
+  }
+  @keyframes drift {
+    0%   { transform: scale(1.02) translate(-0.5%, 0); }
+    100% { transform: scale(1.08) translate(0.8%, -1%); }
+  }
+  /* Faint "RBTV / studio" credit tag in bottom corner */
+  .hero__credit {
+    position: absolute;
+    left: var(--gutter);
+    bottom: 24px;
+    z-index: 2;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--silver-3);
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+  .hero__credit::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--silver-3);
+    display: inline-block;
+  }
+
+  .hero__head {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 0 60px;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .hero__head .meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--silver-2);
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .hero__head .meta span:first-child { color: var(--white); }
+
+  .hero__core {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(40px, 6vw, 80px);
+  }
+  .hero__core h1 {
+    font-size: clamp(56px, 11.5vw, 220px);
+    line-height: 0.84;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .hero__core h1 .line { display: block; }
+  .hero__core h1 .line.indent { padding-left: clamp(40px, 10vw, 180px); }
+  .hero__core h1 .accent { color: var(--silver-2); }
+  .hero__core h1 .cycle {
+    display: inline-block;
+    color: var(--hot);
+    transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
+  }
+  .hero__core h1 .cycle.is-out { opacity: 0; transform: translateY(-10px); }
+  .hero__core h1 .punct {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: var(--silver);
+    font-weight: 400;
+  }
+
+  .hero__foot {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+    padding-top: 80px;
+    border-top: 1px solid var(--line);
+    margin-top: 60px;
+    align-items: end;
+  }
+  @media (max-width: 760px) {
+    .hero__foot { grid-template-columns: 1fr; gap: 28px; }
+  }
+  .hero__foot .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 7vw, 96px);
+    line-height: 0.86;
+    color: var(--white);
+  }
+  .hero__foot .stat-num .unit {
+    color: var(--silver-2);
+    font-size: 0.4em;
+    margin-left: 4px;
+  }
+  .hero__foot .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--silver-2);
+    margin-bottom: 12px;
+  }
+  .hero__foot .stat-desc {
+    color: var(--silver);
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 32ch;
+    margin-top: 8px;
+  }
+
+  .hero__cta-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 56px;
+  }
+
+  /* --- What We Do --- */
+  .wwd {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: clamp(40px, 8vw, 140px);
+    align-items: start;
+  }
+  @media (max-width: 860px) { .wwd { grid-template-columns: 1fr; gap: 40px; } }
+  .wwd__title {
+    font-size: clamp(48px, 9vw, 156px);
+    line-height: 0.88;
+    position: relative;
+    z-index: 2;
+  }
+  .wwd__title em { font-family: 'Instrument Serif', serif; font-style: italic; color: var(--silver); }
+  .wwd__index, .wwd__title { position: relative; z-index: 2; }
+
+  /* --- Section hero backgrounds --- */
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(0.15) contrast(1.05) brightness(0.42) saturate(0.85);
+  }
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(8,12,22,0.55) 0%, rgba(8,12,22,0.25) 35%, rgba(8,12,22,0.85) 100%),
+      linear-gradient(90deg, rgba(8,12,22,0.55) 0%, rgba(8,12,22,0.0) 35%, rgba(8,12,22,0.0) 65%, rgba(8,12,22,0.55) 100%);
+  }
+  .hero-bg__stamp {
+    position: absolute;
+    z-index: 2;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: rgba(255,255,255,0.55);
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+  }
+  .section--hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .section--hero > .container,
+  .section--hero > .edge-label { position: relative; z-index: 2; }
+  .wwd__copy { padding-top: 40px; max-width: 48ch; }
+  .wwd__copy p + p { margin-top: 22px; }
+  .wwd__copy .body-l { color: var(--silver); font-size: 18px; }
+  .wwd__index {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--silver-3);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    display: block;
+    margin-bottom: 24px;
+  }
+
+  /* --- NATAS spotlight --- */
+  .natas {
+    position: relative;
+    background:
+      radial-gradient(ellipse 80% 60% at 90% 20%, rgba(240,180,41,0.10), transparent 50%),
+      linear-gradient(180deg, var(--bg) 0%, var(--navy-deep) 40%, var(--bg-2) 100%);
+    overflow: hidden;
+  }
+  .natas__inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: clamp(40px, 7vw, 100px);
+    align-items: end;
+    padding-bottom: 60px;
+  }
+  @media (max-width: 860px) { .natas__inner { grid-template-columns: 1fr; } }
+  .natas__left { display: flex; flex-direction: column; gap: 32px; }
+  .natas__quote {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(28px, 3vw, 44px);
+    line-height: 1.18;
+    color: var(--white);
+    text-wrap: pretty;
+  }
+  .natas__quote::before { content: '“'; color: var(--hot); margin-right: 4px; }
+  .natas__quote::after  { content: '”'; color: var(--hot); }
+  .natas__title {
+    font-size: clamp(56px, 9vw, 168px);
+    line-height: 0.86;
+    position: relative;
+    z-index: 2;
+  }
+  .natas__title .hot { color: var(--hot); font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; }
+  .natas__meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    border-top: 1px solid var(--line);
+    padding-top: 32px;
+    margin-top: 24px;
+  }
+  .natas__meta dt {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--silver-2);
+    margin-bottom: 8px;
+  }
+  .natas__meta dd {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(24px, 2.2vw, 32px);
+    margin: 0;
+    color: var(--white);
+  }
+
+  /* --- Who this is for --- */
+  .audience {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  @media (max-width: 860px) { .audience { grid-template-columns: 1fr; } }
+  .audience__card {
+    padding: clamp(40px, 4vw, 64px) clamp(24px, 3vw, 48px);
+    position: relative;
+    transition: background 0.4s var(--ease);
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    min-height: 460px;
+  }
+  .audience__card:last-child { border-right: 0; }
+  @media (max-width: 860px) {
+    .audience__card { border-right: 0; border-bottom: 1px solid var(--line); min-height: 0; }
+    .audience__card:last-child { border-bottom: 0; }
+  }
+  .audience__card:hover { background: var(--bg-2); }
+  .audience__card:hover .audience__num { color: var(--hot); }
+  .audience__num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--silver-3);
+    letter-spacing: 0.22em;
+    transition: color 0.3s var(--ease);
+  }
+  .audience__title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 3.4vw, 56px);
+    line-height: 0.9;
+    margin: 0;
+  }
+  .audience__desc {
+    color: var(--silver);
+    font-size: 15px;
+    line-height: 1.6;
+    flex-grow: 1;
+  }
+  .audience__example {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--silver-2);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .audience__example span { color: var(--white); }
+
+  /* --- Final CTA --- */
+  .final-cta {
+    position: relative;
+    text-align: center;
+    padding: clamp(120px, 16vw, 220px) var(--gutter);
+    background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(26,58,107,0.4), transparent 60%);
+  }
+  .final-cta h2 {
+    font-size: clamp(64px, 12vw, 220px);
+    line-height: 0.86;
+    margin: 0 auto 40px;
+    max-width: 18ch;
+  }
+  .final-cta h2 em { font-family: 'Instrument Serif', serif; font-style: italic; color: var(--silver); }
+  .final-cta .sub {
+    color: var(--silver);
+    max-width: 50ch;
+    margin: 0 auto 48px;
+    font-size: 18px;
+    line-height: 1.55;
+  }
+
+  /* Distribution & Reach strip (replaces decorative broadcast strip) */
+  .reach-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-2);
+    position: relative;
+    z-index: 2;
+  }
+  @media (max-width: 860px) { .reach-strip { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) { .reach-strip { grid-template-columns: 1fr; } }
+  .reach-strip__cell {
+    padding: 26px 28px;
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+    color: var(--white);
+    transition: background 0.3s var(--ease);
+  }
+  .reach-strip__cell:last-child { border-right: 0; }
+  @media (max-width: 860px) {
+    .reach-strip__cell:nth-child(2) { border-right: 0; }
+    .reach-strip__cell:nth-child(1), .reach-strip__cell:nth-child(2) { border-bottom: 1px solid var(--line); }
+  }
+  @media (max-width: 480px) {
+    .reach-strip__cell { border-right: 0; border-bottom: 1px solid var(--line); }
+    .reach-strip__cell:last-child { border-bottom: 0; }
+  }
+  .reach-strip__cell:not(.reach-strip__cell--static):hover { background: rgba(255,255,255,0.03); }
+  .reach-strip__cell:not(.reach-strip__cell--static):hover .reach-strip__arr { transform: translate(4px, -4px); color: var(--hot); }
+  .reach-strip__lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--silver-2);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .reach-strip__num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 2.6vw, 40px);
+    line-height: 1;
+    color: var(--white);
+  }
+  .reach-strip__num .u {
+    font-size: 0.32em;
+    color: var(--silver-2);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-left: 8px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .reach-strip__arr {
+    position: absolute;
+    top: 22px; right: 22px;
+    color: var(--silver-3);
+    font-size: 18px;
+    transition: all 0.3s var(--ease);
+  }
+  .live-dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    background: var(--hot);
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(240,180,41,0.7);
+  }
+
+  /* Integration / on-broadcast feature */
+  .integ {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 6vw, 100px);
+    align-items: end;
+  }
+  @media (max-width: 860px) { .integ { grid-template-columns: 1fr; } }
+  .integ__title {
+    font-size: clamp(48px, 8vw, 144px);
+    line-height: 0.88;
+  }
+  .integ__title em { font-family: 'Instrument Serif', serif; font-style: italic; color: var(--silver); }
+  .integ__title .hot { color: var(--hot); }
+  .integ__copy { display: flex; flex-direction: column; gap: 18px; padding-bottom: 12px; }
+  .integ__copy p { color: var(--silver); font-size: 17px; line-height: 1.6; max-width: 48ch; margin: 0; }
+  .integ__examples {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  @media (max-width: 860px) { .integ__examples { grid-template-columns: 1fr; } }
+  .integ__example {
+    padding: 32px 28px;
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .integ__example:last-child { border-right: 0; }
+  @media (max-width: 860px) {
+    .integ__example { border-right: 0; border-bottom: 1px solid var(--line); }
+    .integ__example:last-child { border-bottom: 0; }
+  }
+  .integ__example .seg {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--hot);
+  }
+  .integ__example h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(24px, 2.2vw, 32px);
+    margin: 0;
+    line-height: 1;
+    color: var(--white);
+  }
+  .integ__example p { color: var(--silver); font-size: 14px; line-height: 1.5; margin: 0; }
+
+  /* Inline footer-pre callout — broadcast strip (legacy, unused) */
+  .strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 22px var(--gutter);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--silver-2);
+    background: var(--bg-2);
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .strip span.live { color: var(--white); display: flex; align-items: center; gap: 10px; }
+  .strip span.live::before {
+    content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--hot);
+    box-shadow: 0 0 8px rgba(240,180,41,0.7);
+  }
+</style>
+</head>
+<body data-screen-label="01 Home">
+
+<!-- ============== NAV ============== -->
+<header class="nav">
+  <a class="brand" href="index.html">
+    <img src="assets/rbtv.png" alt="RBTV — Riverside Brookfield Television" />
+    <span>Est. 1984 · Ch. 16</span>
+  </a>
+  <button class="nav__toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  <nav class="links" aria-label="Primary">
+    <a href="index.html" class="active">Home</a>
+    <a href="sponsorship.html">Sponsorship</a>
+    <a href="work.html">Work</a>
+    <a href="contact.html">Contact</a>
+    <a href="contact.html" class="cta">Become a Sponsor</a>
+  </nav>
+</header>
+
+<!-- ============== HERO ============== -->
+<section class="hero" data-screen-label="01.1 Hero">
+  <div class="hero__bg"></div>
+  <div class="hero__credit">The 2024 RBTV Crew · NATAS Crystal Pillar Night</div>
+
+  <div class="container">
+
+    <div class="hero__core">
+      <h1>
+        <span class="line reveal">Your business<span class="punct">.</span></span>
+        <span class="line indent reveal" data-delay="1">Our camera<span class="punct">.</span></span>
+        <span class="line reveal" data-delay="2"><span class="accent">Their</span> <span class="cycle" data-cycle='["attention","living rooms","Friday nights","feed","loyalty"]'>attention</span><span class="punct">.</span></span>
+      </h1>
+
+      <div class="hero__cta-row reveal" data-delay="3">
+        <a href="sponsorship.html" class="btn btn--solid">See the Offer <span class="arrow">→</span></a>
+        <a href="work.html" class="btn btn--ghost">Watch the Reel <span class="arrow">↗</span></a>
+      </div>
+    </div>
+
+    <div class="hero__foot">
+      <div class="reveal" data-delay="2">
+        <div class="stat-label">Reach</div>
+        <div class="stat-num">13<span class="unit">communities</span></div>
+        <div class="stat-desc">Cable, streaming and on-demand across the western suburbs of Chicago — from Riverside to McCook.</div>
+      </div>
+      <div class="reveal" data-delay="3">
+        <div class="stat-label">Monthly Reach</div>
+        <div class="stat-num">125<span class="unit">k/mo</span></div>
+        <div class="stat-desc">Instagram views alone. Add YouTube live-streams, cable, Roku <em class="serif">Village Stream</em>, and Facebook — the spot follows the audience everywhere.</div>
+      </div>
+      <div class="reveal" data-delay="4">
+        <div class="stat-label">On The Air Since</div>
+        <div class="stat-num">19<span class="unit">84</span></div>
+        <div class="stat-desc">Forty years of student-produced television. Four Crystal Pillars in 2024 alone.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ============== WHAT WE DO ============== -->
+<section class="section section--hero" data-screen-label="01.2 What We Do">
+  <div class="hero-bg" aria-hidden="true">
+    <img src="assets/bulldogs.png" alt="" />
+    <span class="hero-bg__stamp">[ 11.04.23 / RBHS BULLDOGS / FIELD 1 ]</span>
+  </div>
+  <div class="container">
+    <div class="wwd">
+      <div>
+        <span class="wwd__index reveal">§ 01 — What We Do</span>
+        <h2 class="wwd__title reveal" data-delay="1">
+          We don't make<br/>
+          ads. We make <em>television</em><br/>
+          that businesses<br/>
+          happen to be in.
+        </h2>
+      </div>
+      <div class="wwd__copy reveal" data-delay="2">
+        <p class="body-l">RBTV has run the studio at Riverside Brookfield High School since 1984 — back when cable was new and a high-school news desk was unheard of. Forty years on, the studio is digital, the talent is national-caliber, and the signal still reaches every living room in District 208.</p>
+        <p class="body-l">When you sponsor RBTV, your business isn't squeezed between two louder ads. It's the subject of a short, cinematic piece — written, shot, and edited by students who have spent the last twelve months winning national awards for the work they do here.</p>
+        <p class="body-l">Then it airs. On cable. On Roku. On YouTube. Between newscasts and football games and the Telethon — forever.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hr-rule" />
+
+<!-- ============== NATAS MOMENT ============== -->
+<section class="natas section section--hero" data-screen-label="01.3 NATAS Moment">
+  <div class="hero-bg" aria-hidden="true">
+    <img src="assets/showdown.png" alt="" />
+    <span class="hero-bg__stamp">[ 03.16.24 / IHSA STATE / NORMAL, IL ]</span>
+  </div>
+  <div class="edge-label edge-label--l">[§ 02 — The Credibility Anchor]</div>
+  <div class="edge-label edge-label--r">04.26.24 / Naperville, IL</div>
+
+  <div class="container" style="padding-top: 40px;">
+    <div class="natas__inner">
+      <div class="natas__left">
+        <div class="natas-badge reveal">
+          <span class="natas-badge__star">★</span>
+          <span class="natas-badge__copy">
+            NATAS Crystal Pillar
+            <small>National Academy of Television Arts &amp; Sciences</small>
+          </span>
+        </div>
+        <p class="natas__quote reveal" data-delay="1">
+          A dozen NATAS Crystal Pillars. Over one hundred MMEA wins and nominations. The 2026 Mike's Hot Honey commercial — produced, directed and edited by Charlie Rodis — took home a Crystal Pillar of its own. The same studio that ships your spot this fall.
+        </p>
+      </div>
+
+      <div class="reveal" data-delay="2">
+        <h2 class="natas__title">
+          Frequently<br/>
+          ranked the<br/>
+          <span class="hot">#1</span> high-school<br/>
+          broadcast<br/>
+          <em class="serif">program</em><br/>
+          in the nation.
+        </h2>
+
+        <dl class="natas__meta">
+          <div>
+            <dt>NATAS Crystal Pillars</dt>
+            <dd>12+</dd>
+          </div>
+          <div>
+            <dt>MMEA Wins &amp; Noms</dt>
+            <dd>100+</dd>
+          </div>
+          <div>
+            <dt>Years On Air</dt>
+            <dd>42</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <div style="margin-top: 48px;" class="reveal" data-delay="3">
+      <a href="work.html" class="btn btn--ghost">See the work that won <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<hr class="hr-rule" />
+
+<!-- ============== ON-BROADCAST INTEGRATION ============== -->
+<section class="section section--hero" data-screen-label="01.4 Integration">
+  <div class="hero-bg" aria-hidden="true">
+    <img src="assets/bulldogs-celebration.png" alt="" />
+    <span class="hero-bg__stamp">[ 10.21.23 / RBHS HOMECOMING / 4TH &amp; GOAL ]</span>
+  </div>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow reveal"><span class="dot"></span>§ 03 — On-Broadcast Integration</span>
+        <h2 class="section-title reveal" data-delay="1" style="margin-top: 24px;">Be the<br/>moment, not<br/>the <em class="serif">commercial</em><br/>break.</h2>
+      </div>
+      <p class="lede reveal" data-delay="2">A 30-second spot is just the start. The bigger play is putting your name on a recurring segment that students, parents and grandparents already lean in for. Sponsors live <em class="serif">inside</em> the broadcast — not next to it.</p>
+    </div>
+
+    <div class="integ__examples reveal" data-delay="3">
+      <div class="integ__example">
+        <span class="seg">Recurring · Friday Nights</span>
+        <h4>Player of the Game</h4>
+        <p>"Mike's Hot Honey Player of the Game." Your name said aloud, on-screen, after every Bulldog football and basketball game. Every game. Every season.</p>
+      </div>
+      <div class="integ__example">
+        <span class="seg">Live · Multi-cam</span>
+        <h4>Pre-show + Halftime</h4>
+        <p>Branded scoreboard bug, lower-thirds, and a 15-second sponsor read by our anchors. Football, basketball, soccer, volleyball — plus the spring musical and the Telethon.</p>
+      </div>
+      <div class="integ__example">
+        <span class="seg">Social · @myrbtv</span>
+        <h4>Story &amp; Reel Tags</h4>
+        <p>Tagged in every game-day post and clip on Instagram and Facebook. 125k+ Instagram views every month. Students share. Parents share. The community shares it for you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hr-rule" />
+
+<!-- ============== WHO THIS IS FOR ============== -->
+<section class="section" data-screen-label="01.5 Who This Is For">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow reveal"><span class="dot"></span>§ 04 — Who This Is For</span>
+        <h2 class="section-title reveal" data-delay="1" style="margin-top: 24px;">If you sell<br/>locally —<br/>this is for you.</h2>
+      </div>
+      <p class="lede reveal" data-delay="2">RBTV's signal hits Riverside, Brookfield, La Grange Park, North Riverside, Broadview, McCook, Indian Head Park and beyond. Three audiences fit cleanly inside it.</p>
+    </div>
+  </div>
+
+  <div class="audience">
+    <article class="audience__card reveal">
+      <div class="audience__num">01 / Hospitality</div>
+      <h3 class="audience__title">The corner table you can't get on a Friday.</h3>
+      <p class="audience__desc">Restaurants, cafés, bakeries, breweries. Family-owned places that already have a line out the door at brunch but want the dinner shift to feel the same way. A 30-second piece on RBTV runs alongside Bulldog football — in front of the parents in your neighborhood.</p>
+      <div class="audience__example">Best for · <span>independent kitchens</span></div>
+    </article>
+
+    <article class="audience__card reveal" data-delay="1">
+      <div class="audience__num">02 / Retail</div>
+      <h3 class="audience__title">The store you've been meaning to walk into.</h3>
+      <p class="audience__desc">Boutique retail, hardware, florists, bookshops, hobby and specialty. The places that don't compete on price — they compete on character. Television lets you show character in a way a static ad never will. We've shot inside the shop. We've shot the owner. We've shot the regulars.</p>
+      <div class="audience__example">Best for · <span>specialty &amp; main-street retail</span></div>
+    </article>
+
+    <article class="audience__card reveal" data-delay="2">
+      <div class="audience__num">03 / Services</div>
+      <h3 class="audience__title">The trust call you only earn face-to-face.</h3>
+      <p class="audience__desc">Dental, legal, real estate, insurance, contractors, medical. Decisions made on trust, not impulse. A short, cinematic piece introducing the person behind the practice — broadcast for a year in 13 communities — does what a search ad never will.</p>
+      <div class="audience__example">Best for · <span>referral-driven practices</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- ============== FINAL CTA ============== -->
+<section class="final-cta" data-screen-label="01.6 CTA">
+  <div class="container">
+    <h2 class="reveal">
+      One spot.<br/>
+      Thirty seconds.<br/>
+      <em>Real results.</em>
+    </h2>
+    <p class="sub reveal" data-delay="1">The Core Sponsorship is $750 for the year. We write it, shoot it, edit it, and air it. You show up.</p>
+    <div class="reveal" data-delay="2" style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+      <a href="sponsorship.html" class="btn btn--solid">See What's Included <span class="arrow">→</span></a>
+      <a href="contact.html" class="btn btn--ghost">Talk to RBTV <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer class="footer">
+  <div class="footer__grid">
+    <div class="footer__brand">
+      <img src="assets/rbtv.png" alt="RBTV" />
+      <p>RBTV is the student-run educational television network of Riverside Brookfield High School. Broadcasting 24/7 since 1984 on Comcast Channel 16, AT&amp;T U-verse 99, and Roku.</p>
+      <span class="eyebrow"><span class="dot"></span>On Air Now</span>
+    </div>
+    <div class="footer__col">
+      <h4>Sponsor</h4>
+      <ul>
+        <li><a href="sponsorship.html">The Offer</a></li>
+        <li><a href="sponsorship.html#process">Process</a></li>
+        <li><a href="sponsorship.html#faq">FAQ</a></li>
+        <li><a href="contact.html">Become a Sponsor</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h4>Watch</h4>
+      <ul>
+        <li><a href="work.html">Work &amp; Portfolio</a></li>
+        <li><a href="work.html#case">Case Studies</a></li>
+        <li><a href="#">Comcast 16</a></li>
+        <li><a href="#">AT&amp;T U-verse 99</a></li>
+        <li><a href="#">Roku · Village Stream</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="https://www.instagram.com/myrbtv/" target="_blank" rel="noopener">Instagram <span style="color:var(--silver-3); font-size:11px; font-family:'JetBrains Mono', monospace; letter-spacing:0.18em; margin-left:6px;">125K/MO</span></a></li>
+        <li><a href="https://www.youtube.com/myrbtv" target="_blank" rel="noopener">YouTube <span style="color:var(--silver-3); font-size:11px; font-family:'JetBrains Mono', monospace; letter-spacing:0.18em; margin-left:6px;">/MYRBTV</span></a></li>
+        <li><a href="https://www.facebook.com/RBTVMedia/" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.rbhs208.net" target="_blank" rel="noopener">RBHS District 208</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© <span data-year>2026</span> RBTV · Riverside Brookfield High School · District 208</span>
+    <span>160 Ridgewood Rd · Riverside, IL 60546</span>
+    <span>Channel 16 · Est. 1984</span>
+  </div>
+</footer>
+
+<script src="assets/script.js"></script>
+</body>
+</html>

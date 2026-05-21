@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Become a Sponsor — RBTV · Riverside Brookfield High School</title>
+<meta name="description" content="Reach out to RBTV — the student broadcast network of Riverside Brookfield High School. Tell us about your business and we'll respond within one school day with a producer name, a shoot week, and a contract." />
+<meta name="keywords" content="contact RBTV, RBTV sponsorship, Riverside Brookfield High School advertising contact, Matthew Holdren, District 208 sponsorship inquiry" />
+<meta property="og:title" content="Become a Sponsor — RBTV" />
+<meta property="og:description" content="One short note. One school day. One real response." />
+<meta property="og:image" content="assets/rbtv.png" />
+<meta name="theme-color" content="#07070c" />
+<link rel="icon" type="image/png" href="assets/rbtv.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/style.css" />
+
+<style>
+  .contact {
+    padding-top: 140px;
+    padding-bottom: clamp(60px, 8vw, 100px);
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact__bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 20%, rgba(26,58,107,0.4), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 90% 90%, rgba(240,180,41,0.06), transparent 60%);
+    z-index: 0;
+  }
+  .contact .container { position: relative; z-index: 1; }
+
+  .contact__head {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: clamp(40px, 6vw, 80px);
+    align-items: end;
+    padding: 60px 0 80px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: clamp(60px, 8vw, 100px);
+  }
+  @media (max-width: 980px) { .contact__head { grid-template-columns: 1fr; align-items: start; } }
+  .contact__head h1 {
+    font-size: clamp(56px, 11vw, 200px);
+    line-height: 0.84;
+    margin: 24px 0 0;
+    letter-spacing: -0.018em;
+  }
+  .contact__head h1 em { font-family: 'Instrument Serif', serif; font-style: italic; color: var(--silver); }
+  .contact__head h1 .hot { color: var(--hot); }
+  .contact__head .lede {
+    max-width: 42ch;
+    margin-bottom: 4px;
+  }
+
+  .contact__layout {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: clamp(40px, 6vw, 100px);
+    align-items: start;
+  }
+  @media (max-width: 980px) { .contact__layout { grid-template-columns: 1fr; } }
+
+  /* Form */
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .form__field {
+    border-bottom: 1px solid var(--line);
+    padding: 24px 0;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 32px;
+    align-items: start;
+    transition: border-color 0.3s var(--ease);
+  }
+  .form__field:focus-within { border-color: var(--hot); }
+  @media (max-width: 760px) { .form__field { grid-template-columns: 1fr; gap: 8px; } }
+  .form__label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--silver-2);
+    padding-top: 6px;
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+  }
+  .form__label .num {
+    color: var(--silver-3);
+  }
+  .form__label .opt {
+    color: var(--silver-3);
+    font-size: 10px;
+    margin-left: 8px;
+    letter-spacing: 0.18em;
+  }
+  .form__input,
+  .form__textarea {
+    background: transparent;
+    border: 0;
+    color: var(--white);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(26px, 2.6vw, 36px);
+    letter-spacing: 0.01em;
+    line-height: 1;
+    width: 100%;
+    padding: 6px 0;
+    resize: vertical;
+  }
+  .form__input::placeholder,
+  .form__textarea::placeholder { color: var(--silver-3); }
+  .form__input:focus,
+  .form__textarea:focus { outline: none; }
+  .form__textarea {
+    font-family: 'Barlow', sans-serif;
+    font-size: 18px;
+    line-height: 1.5;
+    letter-spacing: 0;
+    min-height: 100px;
+  }
+  .form__submit {
+    margin-top: 40px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .form__submit .small {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--silver-3);
+  }
+
+  /* Side panel */
+  .side {
+    position: sticky;
+    top: 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  @media (max-width: 980px) { .side { position: static; } }
+  .side__card {
+    padding: 28px 28px 32px;
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,0.02);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .side__card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 2.4vw, 36px);
+    margin: 12px 0 16px;
+    line-height: 1;
+  }
+  .side__card p {
+    color: var(--silver);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .side__card .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--silver-2);
+  }
+
+  .side__contact {
+    border-top: 1px solid var(--line);
+    margin-top: 24px;
+    padding-top: 20px;
+    display: grid;
+    gap: 12px;
+  }
+  .side__contact a {
+    color: var(--white);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    transition: color 0.3s var(--ease);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .side__contact a:hover { color: var(--hot); }
+  .side__contact a .lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--silver-3);
+    text-transform: uppercase;
+  }
+
+  /* Thank you state */
+  .thanks {
+    padding: 60px 0;
+  }
+  .thanks h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 9vw, 168px);
+    line-height: 0.86;
+    margin: 0 0 32px;
+  }
+  .thanks h2 em { font-family: 'Instrument Serif', serif; font-style: italic; color: var(--hot); font-weight: 400; }
+  .thanks .next {
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  @media (max-width: 760px) { .thanks .next { grid-template-columns: 1fr; } }
+  .thanks .next div { display: flex; flex-direction: column; gap: 8px; }
+  .thanks .next .lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--silver-2);
+  }
+  .thanks .next .val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    line-height: 1;
+    color: var(--white);
+  }
+</style>
+</head>
+<body data-screen-label="04 Contact">
+
+<!-- ============== NAV ============== -->
+<header class="nav">
+  <a class="brand" href="index.html">
+    <img src="assets/rbtv.png" alt="RBTV — Riverside Brookfield Television" />
+    <span>Est. 1984 · Ch. 16</span>
+  </a>
+  <button class="nav__toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  <nav class="links" aria-label="Primary">
+    <a href="index.html">Home</a>
+    <a href="sponsorship.html">Sponsorship</a>
+    <a href="work.html">Work</a>
+    <a href="contact.html" class="active">Contact</a>
+    <a href="contact.html" class="cta">Become a Sponsor</a>
+  </nav>
+</header>
+
+<!-- ============== CONTACT ============== -->
+<section class="contact" data-screen-label="04.1 Contact">
+  <div class="contact__bg"></div>
+
+  <div class="container">
+
+    <div class="contact__head">
+      <div>
+        <span class="eyebrow reveal"><span class="dot"></span>§ Contact · Become a Sponsor</span>
+        <h1 class="reveal" data-delay="1">
+          Tell us<br/>
+          about <em>your</em><br/>
+          <span class="hot">business.</span>
+        </h1>
+      </div>
+      <p class="lede reveal" data-delay="2">One short note. One school day. A real response from the faculty supervisor or a student producer — not a chatbot, not an autoresponder. We'll come back with a shoot week, a name, and a contract.</p>
+    </div>
+
+    <div class="contact__layout">
+
+      <!-- ===== Form ===== -->
+      <div>
+        <form class="form reveal" data-contact-form aria-label="Sponsor inquiry">
+
+          <div class="form__field">
+            <label class="form__label" for="business">
+              <span class="num">01</span>
+              <span>Business Name</span>
+            </label>
+            <input class="form__input" type="text" id="business" name="business" placeholder="Mike's Hot Honey" required />
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="name">
+              <span class="num">02</span>
+              <span>Your Name</span>
+            </label>
+            <input class="form__input" type="text" id="name" name="name" placeholder="First and last" required />
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="email">
+              <span class="num">03</span>
+              <span>Email</span>
+            </label>
+            <input class="form__input" type="email" id="email" name="email" placeholder="you@yourbusiness.com" required />
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="phone">
+              <span class="num">04</span>
+              <span>Phone <span class="opt">— Optional</span></span>
+            </label>
+            <input class="form__input" type="tel" id="phone" name="phone" placeholder="(708) ___ — ____" />
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="about">
+              <span class="num">05</span>
+              <span>Tell us about your business</span>
+            </label>
+            <textarea class="form__textarea" id="about" name="about" rows="4" placeholder="What you sell, who you serve, and why a 30-second piece feels like the right fit. A sentence or two is plenty." required></textarea>
+          </div>
+
+          <div class="form__submit">
+            <button type="submit" class="btn btn--solid">Send to RBTV <span class="arrow">→</span></button>
+            <span class="small">⌐ One school day to a real response</span>
+          </div>
+        </form>
+
+        <!-- Thank-you state -->
+        <div class="thanks" data-form-success hidden>
+          <span class="eyebrow"><span class="dot"></span>Inquiry Received · Logged 04:21 CT</span>
+          <h2>Thanks — <em>we'll be<br/>in touch.</em></h2>
+          <p class="lede" style="max-width: 56ch;">Your note is in the RBTV studio inbox. The faculty supervisor or an assigned student producer will respond within one school day. If we're shooting on location when your note arrives, give us until end of next day.</p>
+
+          <div class="next">
+            <div>
+              <span class="lbl">First Response</span>
+              <span class="val">≤ 1 school day</span>
+            </div>
+            <div>
+              <span class="lbl">First Shoot</span>
+              <span class="val">10–14 days</span>
+            </div>
+            <div>
+              <span class="lbl">On Air</span>
+              <span class="val">~ Day 30</span>
+            </div>
+          </div>
+
+          <div style="margin-top: 48px; display: flex; gap: 16px; flex-wrap: wrap;">
+            <a href="work.html" class="btn btn--ghost">See the Work <span class="arrow">→</span></a>
+            <a href="index.html" class="btn btn--ghost">Back to Home <span class="arrow">↗</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Side ===== -->
+      <aside class="side">
+        <div class="side__card reveal" data-delay="1">
+          <div class="natas-badge" style="margin-bottom: 20px;">
+            <span class="natas-badge__star">★</span>
+            <span class="natas-badge__copy">
+              Frequently #1 in the Nation
+              <small>12+ NATAS Pillars · 100+ MMEA</small>
+            </span>
+          </div>
+          <p>You're hiring a team that has been named the top high-school broadcast program in the country. A dozen Crystal Pillars. Over a hundred MMEA wins and nominations. That's the team that shoots your business this fall.</p>
+        </div>
+
+        <div class="side__card reveal" data-delay="2">
+          <span class="label">Reach</span>
+          <h3>Where it goes.</h3>
+          <p>Comcast 16, AT&amp;T U-verse 99, Roku <em class="serif">Village Stream</em>, and live weekly on YouTube. Plus 125k+ Instagram views every month — the community shares it for you.</p>
+          <div class="side__contact">
+            <a href="https://www.instagram.com/myrbtv/" target="_blank" rel="noopener">
+              <span>@myrbtv</span>
+              <span class="lbl">Instagram · 125k/mo</span>
+            </a>
+            <a href="https://www.youtube.com/myrbtv" target="_blank" rel="noopener">
+              <span>/myrbtv</span>
+              <span class="lbl">YouTube · Live</span>
+            </a>
+            <a href="https://www.facebook.com/RBTVMedia/" target="_blank" rel="noopener">
+              <span>/RBTVMedia</span>
+              <span class="lbl">Facebook</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="side__card reveal" data-delay="2">
+          <span class="label">Direct</span>
+          <h3>Talk to the studio.</h3>
+          <p>For sponsorship inquiries, contract questions, or to schedule a studio tour. Faculty supervisor Matthew Holdren runs the RBTV studio today.</p>
+
+          <div class="side__contact">
+            <a href="mailto:sponsors@rbtv.tv">
+              <span>sponsors@rbtv.tv</span>
+              <span class="lbl">Email</span>
+            </a>
+            <a href="tel:+17084428500">
+              <span>(708) 442 — 8500</span>
+              <span class="lbl">Studio</span>
+            </a>
+            <a href="https://maps.google.com" target="_blank" rel="noopener">
+              <span>160 Ridgewood Rd</span>
+              <span class="lbl">Riverside, IL</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="side__card reveal" data-delay="3">
+          <span class="label">Turnaround</span>
+          <h3>~ One school day.</h3>
+          <p>We answer most inquiries the same morning we get them. Shoots are typically booked 10–14 days out. The full process — kickoff to broadcast — takes about a month.</p>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer class="footer">
+  <div class="footer__grid">
+    <div class="footer__brand">
+      <img src="assets/rbtv.png" alt="RBTV" />
+      <p>RBTV is the student-run educational television network of Riverside Brookfield High School. Broadcasting 24/7 since 1984 on Comcast Channel 16, AT&amp;T U-verse 99, and Roku.</p>
+      <span class="eyebrow"><span class="dot"></span>On Air Now</span>
+    </div>
+    <div class="footer__col">
+      <h4>Sponsor</h4>
+      <ul>
+        <li><a href="sponsorship.html">The Offer</a></li>
+        <li><a href="sponsorship.html#process">Process</a></li>
+        <li><a href="sponsorship.html#faq">FAQ</a></li>
+        <li><a href="contact.html">Become a Sponsor</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h4>Watch</h4>
+      <ul>
+        <li><a href="work.html">Work &amp; Portfolio</a></li>
+        <li><a href="work.html#case">Case Studies</a></li>
+        <li><a href="#">Comcast 16</a></li>
+        <li><a href="#">AT&amp;T U-verse 99</a></li>
+        <li><a href="#">Roku · Village Stream</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="https://www.instagram.com/myrbtv/" target="_blank" rel="noopener">Instagram <span style="color:var(--silver-3); font-size:11px; font-family:'JetBrains Mono', monospace; letter-spacing:0.18em; margin-left:6px;">125K/MO</span></a></li>
+        <li><a href="https://www.youtube.com/myrbtv" target="_blank" rel="noopener">YouTube <span style="color:var(--silver-3); font-size:11px; font-family:'JetBrains Mono', monospace; letter-spacing:0.18em; margin-left:6px;">/MYRBTV</span></a></li>
+        <li><a href="https://www.facebook.com/RBTVMedia/" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.rbhs208.net" target="_blank" rel="noopener">RBHS District 208</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© <span data-year>2026</span> RBTV · Riverside Brookfield High School · District 208</span>
+    <span>160 Ridgewood Rd · Riverside, IL 60546</span>
+    <span>Channel 16 · Est. 1984</span>
+  </div>
+</footer>
+
+<script src="assets/script.js"></script>
+</body>
+</html>
